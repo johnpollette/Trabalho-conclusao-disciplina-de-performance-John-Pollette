@@ -66,16 +66,19 @@ Exemplo de resposta paginada: `{"items":[{"id":1,"name":"Notebook Pro 15 1","cat
 
 Abra [http://localhost:3000/api-docs](http://localhost:3000/api-docs). A especificação JSON fica em `/api-docs/openapi.json`. No Swagger UI, use **Authorize** e informe o JWT para explorar rotas protegidas.
 
+
+
 ## Testes de performance com k6
+## Autor: John Pollette
 
 Os testes k6 estão separados do servidor. Inicie a API com `npm start` e, em outro terminal, execute cada modelo separadamente:
 
 ```powershell
-k6 run .\tests\performanceJP.closed.js
-k6 run .\tests\performanceJP.open.js
+k6 run .\tests\k6\performanceJP.closed.js
+k6 run .\tests\k6\performanceJP.open.js
 ```
 
-O fluxo HTTP compartilhado está em `tests/performanceJP.scenario.js`; os arquivos `performanceJP.closed.js` e `performanceJP.open.js` configuram modelos de carga diferentes e reutilizam esse fluxo. `tests/performanceJP.test.js` é a versão inicial do teste; para executar os cenários atualizados, use os dois comandos acima.
+O fluxo HTTP compartilhado está em `tests/k6/performanceJP.scenario.js`; os arquivos `performanceJP.closed.js` e `performanceJP.open.js` configuram modelos de carga diferentes e reutilizam esse fluxo. `tests/k6/performanceJP.test.js` é a versão inicial do teste; para executar os cenários atualizados, use os dois comandos acima.
 
 ### Conceitos solicitados no trabalho
 
@@ -101,17 +104,17 @@ Para apontar os testes a outro endereço, defina `BASE_URL` antes de executar. E
 $env:BASE_URL = "http://localhost:3000"
 $env:AUTH_EMAIL = "admin@ecommerce.local"
 $env:AUTH_PASSWORD = "123456"
-k6 run .\tests\performanceJP.closed.js
+k6 run .\tests\k6\performanceJP.closed.js
 ```
 
 ### Bônus: endpoints com degradação
 
-`tests/bonus.test.js` aplica carga aberta em `GET /products`, `GET /search/products` e `GET /orders`. Os dois primeiros têm thresholds de duração média de `400 ms`; o terceiro monitora erros de aplicação acima do limite de `1%`. Execute com `k6 run .\tests\bonus.test.js`. Os resultados dependem da taxa efetivamente atingida e da aleatoriedade dos erros; registre o resumo do k6 como evidência, em vez de considerar a configuração do teste, por si só, uma medição.
+`tests/k6/bonus.test.js` aplica carga aberta em `GET /products`, `GET /search/products` e `GET /orders`. Os dois primeiros têm thresholds de duração média de `400 ms`; o terceiro monitora erros de aplicação acima do limite de `1%`. Execute com `k6 run .\tests\k6\bonus.test.js`. Os resultados dependem da taxa efetivamente atingida e da aleatoriedade dos erros; registre o resumo do k6 como evidência, em vez de considerar a configuração do teste, por si só, uma medição.
 
 ## Testes automatizados
 
 ```bash
-npm test -- --runTestsByPath tests/api.test.js
+npm test -- --runTestsByPath tests/k6/api.test.js
 ```
 
 Os testes de API usam Jest e Supertest. Os cenários de carga usam k6 e devem ser executados com os comandos da seção anterior.

@@ -1,8 +1,12 @@
 import http from 'k6/http';
 import { check } from 'k6';
 import { Rate } from 'k6/metrics';
-import autenticarUsuario from '../helpers/requests/login.js';
+import autenticarUsuario from '../../helpers/requests/login.js';
 
+
+/**
+ * Arquivo criado por AI copilot
+ */
 const baseUrl = (__ENV.BASE_URL || 'http://localhost:3000').replace(/\/+$/, '');
 const applicationErrors = new Rate('application_errors');
 

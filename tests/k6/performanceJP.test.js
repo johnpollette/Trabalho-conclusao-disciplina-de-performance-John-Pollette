@@ -3,7 +3,7 @@ import { sleep, check } from "k6";
 import exec from 'k6/execution';
 import { SharedArray } from 'k6/data';
 import { Trend, Counter,Rate } from 'k6/metrics';
-import autenticarUsuario from "../helpers/requests/login.js";
+import autenticarUsuario from "../../helpers/requests/login.js";
 
  const applicationErrors = new Rate('application_errors');
  const trackApplicationError = (response) => {
@@ -20,7 +20,7 @@ const postCadUserFailed = new Rate('post_cadastrouser_failed')
 
 //Usando a SharedArray para consumir data
 const nomeUsuarioRandom = new SharedArray('nomeUsuarioRandom', function(){
-  return JSON.parse(open('../fixtures/massaDeDadosUsuarios.json'));
+  return JSON.parse(open('../../fixtures/massaDeDadosUsuarios.json'));
 })
 
 export const options = {

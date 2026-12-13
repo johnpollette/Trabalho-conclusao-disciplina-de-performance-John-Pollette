@@ -1,18 +1,20 @@
 import { runScenario, setup } from './performanceJP.scenario.js';
 
+/**
+ * Arquivo criado por AI copilot
+ */
+
 export const options = {
   scenarios: {
-    open_workload: {
-      executor: 'ramping-arrival-rate',
-      startRate: 5,
-      timeUnit: '1s',
-      preAllocatedVUs: 10,
-      maxVUs: 50,
+    closed_workload: {
+      executor: 'ramping-vus',
+      startVUs: 1,
       stages: [
         { duration: '5s', target: 10 },
-        { duration: '10s', target: 20 },
+        { duration: '10s', target: 10 },
         { duration: '3s', target: 0 },
       ],
+      gracefulRampDown: '3s',
     },
   },
   thresholds: {
